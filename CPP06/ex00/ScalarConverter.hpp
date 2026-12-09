@@ -21,16 +21,18 @@
 
 #define INT_MAX 2147483647
 #define INT_MIN -2147483648
+#define FLT_MAX 340282346638528859811704183484516925440.0000000000000000
+#define FLT_MIN -340282346638528859811704183484516925440.0000000000000000
 
 class ScalarConverter
 {
     private:
-
-    public:
         ScalarConverter();
         ScalarConverter(const ScalarConverter &other);
         ScalarConverter& operator=(const ScalarConverter &other);
         ~ScalarConverter();
+
+    public:
         static void convert(std::string value);
 };
 

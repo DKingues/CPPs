@@ -21,13 +21,13 @@
 class Serializer
 {
     private:
+        Serializer();
+        Serializer(const Serializer &other);
+        Serializer& operator=(const Serializer &other);
+        ~Serializer();
     public:
-    Serializer();
-    Serializer(const Serializer &other);
-    Serializer& operator=(const Serializer &other);
-    ~Serializer();
-    static struct Data* deserialize(uintptr_t raw);
-    static uintptr_t serialize(Data* ptr);
+        static struct Data* deserialize(uintptr_t raw);
+        static uintptr_t serialize(Data* ptr);
 };
 
 #endif

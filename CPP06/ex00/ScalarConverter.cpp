@@ -37,24 +37,11 @@ ScalarConverter::~ScalarConverter()
     std::cout << "[ScalarConverter destructor]" << std::endl;
 };
 
-static double  parseValue(std::string &value, bool &isLiteral)
+static double  parseValue(std::string &value)
 {
     if (value.length() == 1 && !isdigit(value[0]))
-        return (static_cast<double>(value[0]));
-    else if (value == "nan" || value == "nanf")
     {
-        isLiteral = true;
-        return(std::strtod("nan", NULL));
-    }
-    else if (value == "inf" || value == "inff" || value == "+inf" || value == "+inff")
-    {
-        isLiteral = true;
-        return (std::strtod("inf", NULL));
-    }
-    else if (value == "-inf" || value == "-inff")
-    {
-        isLiteral = true;
-        return (std::strtod("-inf", NULL));
+        return(static_cast<double>(value[0]));
     }
     else
         return (std::strtod(value.c_str(), NULL));
@@ -63,12 +50,12 @@ static double  parseValue(std::string &value, bool &isLiteral)
 static void    printChar(double type, bool &isLiteral)
 {
     std::cout << "char: ";
-    if (type > 0 && type < 128)
+    if (type > 31 && type < 128)
     {
         char c = type;
         std::cout <<  "'" << c << "'";
     }
-    else if ((type < 1 || type > 127)&& !isLiteral)
+    else if ((type < 32 || type > 127) && !isLiteral)
         std::cout << "Non displayable";
     else
         std::cout << "impossible";
@@ -77,7 +64,7 @@ static void    printChar(double type, bool &isLiteral)
 
 static void    printInt(double type)
 {
-    std::cout << "int: ";
+    std::cout << "int: "; 
     if (type >= INT_MIN && type <= INT_MAX)
     {
         int intNumber = type;
@@ -91,32 +78,32 @@ static void    printInt(double type)
 static void    printFloat(double type, bool &isLiteral)
 {
     std::cout << "float: ";
+
     if (isLiteral && type != type)
         std::cout << "nanf";
-    else if (std::isinf(type) && type < 0)
+    else if ((std::isinf(type) && type < 0) || type < FLT_MIN)
         std::cout << "-inff";
-    else if (isLiteral && std::isinf(type))
+    else if ((isLiteral && std::isinf(type)) || type > FLT_MAX)
         std::cout << "inff";
     else
         std::cout << std::fixed << std::setprecision(1) << type << "f";
     std::cout << std::endl;
 };
 
-static void    printDouble(double type, bool &isLiteral)
+static void    printDouble(double type)
 {
-    isLiteral = isLiteral;
     std::cout << std::fixed << std::setprecision(1) << "double: " << type;
     std::cout << std::endl;
 };
 
 void ScalarConverter::convert(std::string value)
 {
-    bool isLiteral;
-    double type = parseValue(value, isLiteral);
+    bool isLiteral = false;
+    double type = parseValue(value);
 
     std::cout << "Converted values:" << std::endl << std::endl;
     printChar(type, isLiteral);
     printInt(type);
     printFloat(type, isLiteral);
-    printDouble(type, isLiteral);
+    printDouble(type);
 };
