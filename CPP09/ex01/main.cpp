@@ -6,7 +6,7 @@
 /*   By: dicosta- <dicosta-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:02:24 by dicosta-          #+#    #+#             */
-/*   Updated: 2026/12/07 19:13:44 by dicosta-         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:44:05 by dicosta-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ bool parseInput(int ac, char** av)
             return (std::cout << "Error: invalid input." << std::endl, false);
         if (!isdigit(input[i]) && !isspace(input[i]) && (input[i] != '+' && input[i] != '-' && input[i] != '*' && input[i] != '/'))
             return (std::cout << "Error: invalid input." << std::endl, false);
-        if (i > 1 && (isdigit(input[i]) && isdigit(input[i - 1])))
+        if (i > 0 && (isdigit(input[i]) && isdigit(input[i - 1])))
             return (std::cout << "Error: invalid input => " << input[i - 1] << input[i] << std::endl, false);
     }
     if (number - signal != 1)
@@ -51,6 +51,7 @@ int main(int ac, char** av)
     std::stack<long> rpn;
     long rhs;
     long lhs;
+
     for (size_t i = 0; i < input.size(); i++)
     {
         if (!isdigit(input[i]) && !isspace(input[i]))
